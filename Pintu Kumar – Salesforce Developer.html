@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pintu Kumar – Salesforce Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --text:#1D2733; --muted:#566272; --line:#D8DDE4; --accent:#0B4F8A; --accent-soft:#E6EFF7;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#12171D; --surface:#1A212A; --text:#E4E8ED; --muted:#9AA6B4; --line:#2E3844; --accent:#7DB4E6; --accent-soft:#1D2A38; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#12171D; --surface:#1A212A; --text:#E4E8ED; --muted:#9AA6B4; --line:#2E3844; --accent:#7DB4E6; --accent-soft:#1D2A38; color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .4s ease,color .4s ease}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.layout{max-width:1120px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:72px}
+aside{position:sticky;top:0;align-self:start;height:100vh;padding:64px 0 40px;display:flex;flex-direction:column}
+aside h1{font:600 30px/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+aside .role{margin:0 0 4px;color:var(--text);font-weight:500}
+aside .sub{margin:0;color:var(--muted);font-size:14px}
+nav ul{list-style:none;margin:44px 0 0;padding:0}
+nav a{display:block;padding:7px 0 7px 16px;margin-left:-1px;border-left:1px solid var(--line);color:var(--muted);text-decoration:none;font-size:15px;transition:color .3s,border-color .3s}
+nav a:hover{color:var(--text)}
+nav a.on{color:var(--text);border-left-color:var(--accent);font-weight:500}
+.side-links{margin-top:auto;display:flex;gap:6px}
+.side-links button{font:inherit;cursor:pointer}
+.side-links .t-sun{display:none}
+:root[data-theme="dark"] .side-links .t-sun{display:block}
+:root[data-theme="dark"] .side-links .t-moon{display:none}
+.side-links a,.side-links button{display:grid;padding:0;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:var(--surface);transition:color .3s,border-color .3s}
+.side-links a:hover,.side-links button:hover{color:var(--accent);border-color:var(--accent)}
+.side-links button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+main{padding:64px 0 40px}
+section{padding-bottom:72px}
+h2{font:600 24px/1.25 var(--serif);margin:0 0 22px;letter-spacing:-.005em}
+h3{font:600 19px/1.35 var(--serif);margin:0 0 4px}
+p{margin:0 0 14px;max-width:66ch}
+.lede{font:500 21px/1.5 var(--serif);max-width:34em;margin-bottom:20px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:32px}
+.facts div{padding:16px 16px 16px 0}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{margin:2px 0 0;font:600 22px/1.2 var(--serif)}
+.facts{margin-bottom:0}.facts dl{margin:0}
+
+dl.rows{margin:0;border-top:1px solid var(--line)}
+.rows .r{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows dt{font-weight:600;font-size:15px}
+.rows dd{margin:0;color:var(--muted);font-size:15px}
+
+.project{border-top:1px solid var(--line);padding:28px 0 8px}
+.project:last-of-type{border-bottom:1px solid var(--line);margin-bottom:0}
+.tag{display:inline-block;font-size:13px;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:4px;margin:0 6px 14px 0}
+.project h4{font:600 15px/1.4 var(--sans);margin:18px 0 6px}
+.project ul{margin:0 0 14px;padding-left:20px;max-width:70ch}
+.project li{margin-bottom:6px}
+details{margin:6px 0 18px}
+summary{cursor:pointer;font-weight:500;color:var(--accent);list-style:none;display:flex;align-items:center;gap:8px;padding:6px 0;width:max-content}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .35s ease}
+details[open] summary svg{transform:rotate(90deg)}
+details>div{padding-top:8px}
+
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:24px}
+.list span:last-child{color:var(--muted);font-size:14px;text-align:right}
+.contact a.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);transition:color .3s}
+.contact a.row:hover{color:var(--accent)}
+.contact{border-top:1px solid var(--line)}
+.contact span.k{width:80px;color:var(--muted);font-size:14px}
+footer{padding:0 0 40px;color:var(--muted);font-size:14px}
+
+.js .rv{opacity:0;transform:translateY(10px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}summary svg{transition:none}}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:0;padding:0 20px}
+  aside{position:static;height:auto;padding:40px 0 8px}
+  nav ul{display:flex;gap:18px;margin-top:24px;overflow-x:auto;border-bottom:1px solid var(--line)}
+  nav a{border-left:0;border-bottom:2px solid transparent;margin:0;padding:8px 0;white-space:nowrap}
+  nav a.on{border-bottom-color:var(--accent)}
+  .side-links{margin-top:20px}
+  main{padding-top:36px}
+  .rows .r{grid-template-columns:1fr;gap:4px}
+  .list li{flex-direction:column;gap:2px}.list span:last-child{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div>
+    <h1>Pintu Kumar</h1>
+    <p class="role">Salesforce Developer</p>
+    <p class="sub">Platform Developer I certified, based in Delhi, India</p>
+  </div>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#credentials">Certifications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="side-links">
+    <a href="mailto:pintuku0518@gmail.com" aria-label="Email Pintu"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    <a href="https://linkedin.com/in/pintu-kumar-86016822a" aria-label="LinkedIn profile" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></a>
+    <a href="https://salesforce.com/trailblazer/rcukqtx4zm0g8pq338" aria-label="Trailhead profile" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="m2 19 7-12 4 7 2-3 7 8z"/></svg></a>
+    <button type="button" id="theme" aria-label="Switch between light and dark theme" aria-pressed="false">
+      <svg class="i t-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+      <svg class="i t-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></svg>
+    </button>
+  </div>
+</aside>
+
+<main>
+<section id="about" class="rv">
+  <p class="lede">I build Apex and Lightning solutions for Salesforce that are bulkified, tested, and easy to maintain.</p>
+  <p>I hold an M.Sc. in Computer Science and three Salesforce certifications: Platform Developer I, Agentforce Specialist, and Data Cloud Consultant. My Apex work covers trigger handlers, SOQL (parent-to-child, child-to-parent, aggregate), and asynchronous processing with Queueable, Batch, and Scheduled classes.</p>
+  <p>On the configuration side, I design data models and secure them with role hierarchies, sharing rules, and Territory Management. I have also built Lightning Web Components.</p>
+  <p>I have completed two end-to-end projects in Salesforce Developer Orgs, one in Apex development and one in administration. I am looking for a Salesforce Developer role where I can build reliable, well-tested solutions.</p>
+  <dl class="facts">
+    <div><dt>Trailhead rank</dt><dd>Ranger</dd></div>
+    <div><dt>Points</dt><dd>75,900</dd></div>
+    <div><dt>Badges</dt><dd>228</dd></div>
+    <div><dt>Superbadges</dt><dd>2</dd></div>
+  </dl>
+</section>
+
+<section id="skills" class="rv">
+  <h2>Skills</h2>
+  <dl class="rows">
+    <div class="r"><dt>Development</dt><dd>Apex, triggers and the trigger handler pattern, bulkification, DML, SOQL (parent-child, child-parent, aggregate), SOSL, Queueable, Batch and Scheduled Apex, Lightning Web Components, Platform Events, Visualforce</dd></div>
+    <div class="r"><dt>Administration</dt><dd>Custom objects, Master-Detail and Lookup relationships, junction objects, roll-up summary fields, record types, business processes, page layouts, Lightning record pages, compact layouts, quick actions, Lightning App Builder</dd></div>
+    <div class="r"><dt>Security and access</dt><dd>OWD, role hierarchy, profiles, permission sets and groups, sharing rules, manual sharing, field-level and object-level security, public groups, queues, opportunity and account teams, Territory Management</dd></div>
+    <div class="r"><dt>Automation and reporting</dt><dd>Flows, Workflows, Process Builder, validation rules, reports and dashboards</dd></div>
+    <div class="r"><dt>Integration</dt><dd>REST API integration with external systems (.NET)</dd></div>
+    <div class="r"><dt>Testing</dt><dd>Apex unit tests (positive, negative, bulk), Test.startTest() and stopTest() for async Apex, code coverage validation, functional testing, bug triage, troubleshooting</dd></div>
+    <div class="r"><dt>Web and practice</dt><dd>JavaScript, HTML, CSS, object-oriented programming, Agile/Scrum, requirement analysis, maintenance and support</dd></div>
+  </dl>
+</section>
+
+<section id="projects">
+  <h2 class="rv">Projects</h2>
+
+  <article class="project rv">
+    <span class="tag">Apex development</span><span class="tag">Individual project</span>
+    <h3>Service Request and Case Management System</h3>
+    <p class="muted small">Built in a Salesforce Developer Org</p>
+    <h4>Problem</h4>
+    <p>Customers raising issues on purchased products needed consistent prioritisation, due dates, follow-up, and escalation without manual effort. The data also needed protection from invalid status changes.</p>
+    <h4>What I built</h4>
+    <ul>
+      <li>A data model on standard Account, Contact, and Product2, plus a custom Service_Request__c object with Issue Type, Priority, Status, Due Date, Resolution, and Escalated fields.</li>
+      <li>A bulkified trigger with separate handler and service classes, so no business logic sits in the trigger.</li>
+      <li>Automatic priority and due dates. A Hardware issue mentioning "production is blocked" becomes Critical, and due dates follow priority: Critical 1 day, High 3, Medium 5, Low 10.</li>
+      <li>Status control that rejects invalid transitions, such as Closed to In Progress, with addError().</li>
+    </ul>
+    <details>
+      <summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Async processing and testing</summary>
+      <div>
+        <ul>
+          <li><strong>SOQL:</strong> parent-to-child (Account with Contacts), child-to-parent (Service Request to Account, Contact, Product), and an aggregate query reporting open requests per Account.</li>
+          <li><strong>Queueable Apex:</strong> when a request becomes Critical, a job finds the Account and its Contacts, creates a follow-up Task, and marks the request Escalated.</li>
+          <li><strong>Batch Apex:</strong> ServiceRequestBatch escalates New and In Progress requests past their due date. It can be run with Database.executeBatch(new ServiceRequestBatch(), 100).</li>
+          <li><strong>Scheduled Apex:</strong> ServiceRequestScheduler runs the batch every night through System.schedule().</li>
+          <li><strong>Tests:</strong> four test classes covering positive, negative, and bulk scenarios, with System.assert checks on Priority, Due Date, and Escalated. Async jobs are tested with Test.startTest() and stopTest(), and the invalid status change is confirmed through Database.update(record, false). Target: 90%+ meaningful coverage.</li>
+        </ul>
+      </div>
+    </details>
+    <h4>Outcome</h4>
+    <p>A request lifecycle that runs without manual steps. Priority and due date are set on save, Critical requests escalate asynchronously with a follow-up Task, overdue requests escalate every night, and invalid data is rejected.</p>
+  </article>
+
+  <article class="project rv">
+    <span class="tag">Administration</span><span class="tag">Individual project</span>
+    <h3>TechNova Solutions: end-to-end Salesforce CRM</h3>
+    <p class="muted small">Built in a Salesforce Developer Org</p>
+    <h4>Problem</h4>
+    <p>A technology services company tracked leads, customers, projects, and support issues in Excel, email, and WhatsApp. Data was scattered, records had no clear owner, and nobody controlled who could see sensitive sales data.</p>
+    <h4>What I built</h4>
+    <ul>
+      <li>A custom Lightning App, TechNova CRM, covering Leads, Accounts, Contacts, Opportunities, Products, Campaigns, and Cases for Sales, Support, and Management. The org is set up for INR, India time zone, and English (India).</li>
+      <li>Custom objects Customer Project, Employee, and Project Assignment, with a Master-Detail from Account to Customer Project and a junction object linking Employees to Customer Projects.</li>
+      <li>A Total Project Budget roll-up summary field on Account.</li>
+      <li>A 4-level role hierarchy with profiles, permission sets, and a Senior Sales Access permission set group.</li>
+    </ul>
+    <details>
+      <summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Security, sales processes, and verification</summary>
+      <div>
+        <ul>
+          <li><strong>Record access:</strong> private OWD for Opportunity, criteria-based sharing rules, manual sharing, opportunity and account teams, public groups, and a Sales Lead queue.</li>
+          <li><strong>Field and object security:</strong> for example, a read-only Expected Margin field for Sales Executives, editable by Sales Managers.</li>
+          <li><strong>Sales processes:</strong> New Business and Existing Customer, each with its own record type, business process, and page layout.</li>
+          <li><strong>User experience:</strong> a Lightning record page with Highlights Panel, Path, Activity, and Chatter, a compact layout, and a Create Follow-Up Task quick action.</li>
+          <li><strong>Territories:</strong> the TechNova India Sales Territory Model with North, West, South, and East regions, with accounts and users assigned.</li>
+          <li><strong>Verification:</strong> I logged in as Sales Executive, Sales Manager, and Support users to check record visibility, field edit access, and sharing behavior, and confirmed the roll-up total updated as projects changed.</li>
+        </ul>
+      </div>
+    </details>
+    <h4>Outcome</h4>
+    <p>One centralized CRM with role-based access in place of spreadsheet tracking, and automatic project budget totals on each Account.</p>
+  </article>
+</section>
+
+<section id="credentials" class="rv">
+  <h2>Certifications and training</h2>
+  <ul class="list">
+    <li><span>Salesforce Certified Platform Developer I</span><span>Salesforce</span></li>
+    <li><span>Salesforce Certified Agentforce Specialist</span><span>Salesforce</span></li>
+    <li><span>Salesforce Certified Data Cloud Consultant</span><span>Salesforce</span></li>
+    <li><span>Salesforce Administrator and Developer Training (Best Award, ID TP2264BZ)</span><span>Techpratham, Aug to Oct 2026</span></li>
+    <li><span>Salesforce Admin Certification Course, 27.5 hours</span><span>Udemy, Sept 2026</span></li>
+    <li><span>Salesforce Development Training for Beginners, 14 hours</span><span>Udemy, Sept 2026</span></li>
+  </ul>
+  <p class="muted small" style="margin-top:18px">Trailhead: 14 trails completed. Superbadges in Agentforce Service and Prompt Builder Templates. Agentblazer Champion (2026) and Innovator (2025).</p>
+</section>
+
+<section id="education" class="rv">
+  <h2>Education</h2>
+  <ul class="list">
+    <li><span>M.Sc. Computer Science, GGU University<br><span class="small">CGPA 8.50 / 10</span></span><span>2024 to 2026</span></li>
+    <li><span>B.Sc. Computer Science, GGU University<br><span class="small">CGPA 7.37 / 10</span></span><span>2021 to 2024</span></li>
+  </ul>
+  <p class="muted small" style="margin-top:18px">Languages: English and Hindi.</p>
+</section>
+
+<section id="contact" class="rv">
+  <h2>Contact</h2>
+  <p>I am open to Salesforce Developer roles. Email is the quickest way to reach me.</p>
+  <div class="contact">
+    <a class="row" href="mailto:pintuku0518@gmail.com"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="k">Email</span>pintuku0518@gmail.com</a>
+    <a class="row" href="tel:+918228019953"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="k">Phone</span>+91 8228019953</a>
+    <a class="row" href="https://linkedin.com/in/pintu-kumar-86016822a" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg><span class="k">LinkedIn</span>pintu-kumar-86016822a</a>
+    <a class="row" href="https://salesforce.com/trailblazer/rcukqtx4zm0g8pq338" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="m2 19 7-12 4 7 2-3 7 8z"/></svg><span class="k">Trailhead</span>Trailblazer profile</a>
+    <a class="row" href="#about" style="pointer-events:none"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span class="k">Location</span>Delhi, India</a>
+  </div>
+</section>
+
+<footer>© 2026 Pintu Kumar</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var d=document.documentElement;
+  var btn=document.getElementById('theme'),saved=null;
+  try{saved=localStorage.getItem('theme')}catch(e){}
+  var cur=saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  d.setAttribute('data-theme',cur);
+  if(btn){
+    btn.setAttribute('aria-pressed',cur==='dark');
+    btn.addEventListener('click',function(){
+      cur=cur==='dark'?'light':'dark';
+      d.setAttribute('data-theme',cur);
+      btn.setAttribute('aria-pressed',cur==='dark');
+      try{localStorage.setItem('theme',cur)}catch(e){}
+    });
+  }
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){return}
+  d.classList.add('js');
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){io.observe(el)});
+  var links=document.querySelectorAll('nav a'),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var so=new IntersectionObserver(function(e){e.forEach(function(x){
+    if(x.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[x.target.id];if(a)a.classList.add('on')}
+  })},{rootMargin:'-30% 0px -60% 0px'});
+  Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)});
+})();
+</script>
+</body>
+</html>
